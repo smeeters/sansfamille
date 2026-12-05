@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Maman c'est toi ?</title>
+<link rel="stylesheet" href="ui-v9.css">
+</head>
+<body>
+<header class="top">
+  <span class="name"><svg class="logo" viewBox="0 0 13 15" width="20" height="23" aria-hidden="true" shape-rendering="crispEdges"><rect x="3" y="0" width="7" height="1" fill="#000"/><rect x="2" y="1" width="1" height="1" fill="#000"/><rect x="3" y="1" width="7" height="1" fill="#FFF487"/><rect x="10" y="1" width="1" height="1" fill="#000"/><rect x="1" y="2" width="1" height="1" fill="#000"/><rect x="2" y="2" width="9" height="1" fill="#FFF487"/><rect x="11" y="2" width="1" height="1" fill="#000"/><rect x="0" y="3" width="1" height="1" fill="#000"/><rect x="1" y="3" width="11" height="1" fill="#FFF487"/><rect x="12" y="3" width="1" height="1" fill="#000"/><rect x="0" y="4" width="1" height="1" fill="#000"/><rect x="1" y="4" width="11" height="1" fill="#FFF487"/><rect x="12" y="4" width="1" height="1" fill="#000"/><rect x="0" y="5" width="1" height="1" fill="#000"/><rect x="1" y="5" width="2" height="1" fill="#FFF487"/><rect x="3" y="5" width="1" height="1" fill="#000"/><rect x="4" y="5" width="4" height="1" fill="#FFF487"/><rect x="8" y="5" width="1" height="1" fill="#000"/><rect x="9" y="5" width="3" height="1" fill="#FFF487"/><rect x="12" y="5" width="1" height="1" fill="#000"/><rect x="0" y="6" width="1" height="1" fill="#000"/><rect x="1" y="6" width="2" height="1" fill="#FFF487"/><rect x="3" y="6" width="2" height="1" fill="#000"/><rect x="5" y="6" width="2" height="1" fill="#FFF487"/><rect x="7" y="6" width="2" height="1" fill="#000"/><rect x="9" y="6" width="3" height="1" fill="#FFF487"/><rect x="12" y="6" width="1" height="1" fill="#000"/><rect x="0" y="7" width="1" height="1" fill="#000"/><rect x="1" y="7" width="2" height="1" fill="#FFF487"/><rect x="3" y="7" width="2" height="1" fill="#000"/><rect x="5" y="7" width="2" height="1" fill="#FFF487"/><rect x="7" y="7" width="2" height="1" fill="#000"/><rect x="9" y="7" width="3" height="1" fill="#FFF487"/><rect x="12" y="7" width="1" height="1" fill="#000"/><rect x="0" y="8" width="1" height="1" fill="#000"/><rect x="1" y="8" width="11" height="1" fill="#FFF487"/><rect x="12" y="8" width="1" height="1" fill="#000"/><rect x="0" y="9" width="1" height="1" fill="#000"/><rect x="1" y="9" width="11" height="1" fill="#FFF487"/><rect x="12" y="9" width="1" height="1" fill="#000"/><rect x="0" y="10" width="1" height="1" fill="#000"/><rect x="1" y="10" width="11" height="1" fill="#FFF487"/><rect x="12" y="10" width="1" height="1" fill="#000"/><rect x="0" y="11" width="1" height="1" fill="#000"/><rect x="1" y="11" width="11" height="1" fill="#FFF487"/><rect x="12" y="11" width="1" height="1" fill="#000"/><rect x="0" y="12" width="1" height="1" fill="#000"/><rect x="1" y="12" width="3" height="1" fill="#FFF487"/><rect x="4" y="12" width="1" height="1" fill="#000"/><rect x="5" y="12" width="3" height="1" fill="#FFF487"/><rect x="8" y="12" width="1" height="1" fill="#000"/><rect x="9" y="12" width="3" height="1" fill="#FFF487"/><rect x="12" y="12" width="1" height="1" fill="#000"/><rect x="1" y="13" width="1" height="1" fill="#000"/><rect x="2" y="13" width="1" height="1" fill="#FFF487"/><rect x="3" y="13" width="1" height="1" fill="#000"/><rect x="5" y="13" width="1" height="1" fill="#000"/><rect x="6" y="13" width="1" height="1" fill="#FFF487"/><rect x="7" y="13" width="1" height="1" fill="#000"/><rect x="9" y="13" width="1" height="1" fill="#000"/><rect x="10" y="13" width="1" height="1" fill="#FFF487"/><rect x="11" y="13" width="1" height="1" fill="#000"/><rect x="2" y="14" width="1" height="1" fill="#000"/><rect x="6" y="14" width="1" height="1" fill="#000"/><rect x="10" y="14" width="1" height="1" fill="#000"/></svg>Maman c'est toi ? <small class="ver">V9</small></span>
+  <div class="norm" id="scope" role="group" aria-label="Périmètre">
+    <button data-s="page" aria-pressed="true" title="Toutes les racines orphelines de la page">Page<span class="sub">tout</span></button>
+    <button data-s="selection" aria-pressed="false" title="Seulement ce qui est sélectionné">Sélection<span class="sub">ciblé</span></button>
+  </div>
+</header>
+
+<main id="main">
+  <section class="view">
+    <div class="norm" id="method" role="group" aria-label="Méthode" style="margin-left:0;align-self:flex-start">
+      <button data-m="inplace" aria-pressed="true" title="Reconnecte la racine existante : même id, même place, même mise en page. Sonde sur un clone avant.">En place<span class="sub">conserve la page</span></button>
+      <button data-m="replace" aria-pressed="false" title="Construit une instance neuve, la substitue à l'orphelin puis le supprime (nouvel id). Annulable.">Remplacement<span class="sub">annulable</span></button>
+    </div>
+    <div class="row">
+      <button id="scan" class="btn">1 · Lister les orphelins</button>
+      <button id="save" class="text-btn">Sauvegarder une version</button>
+    </div>
+    <label class="row sm" id="carefulRow" style="gap:8px" hidden><input type="checkbox" id="careful"> Mode prudent : masquer l'orphelin et attendre ma validation avant de le supprimer</label>
+    <div id="sum" class="card" hidden></div>
+    <div id="bar" class="card" hidden></div>
+    <div id="list"></div>
+    <div id="report" class="card" hidden></div>
+    <p class="sm">Tout se passe dans ce fichier : le plugin n'envoie rien à l'extérieur. Les valeurs de chaque orphelin sont enregistrées dans un fichier JSON local avant toute modification.</p>
+  </section>
+</main>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="ui-v9.js"></script>
+</body>
+</html>

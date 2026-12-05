@@ -1,4 +1,4 @@
-# Reconnecter composant orphelin (plugin Penpot 2.17)
+# Maman c'est toi ? (plugin Penpot 2.17, reconnecte les composants orphelins)
 
 Port du skill `penpot-reconnect-orphans` v0.9.4. Interface « Lanterne » (reprise de « C'est les ténèbres »), en français.
 Aucune donnée n'est envoyée à l'extérieur : le code ne contient aucun appel réseau (vérifié par recherche de `fetch`, `XMLHttpRequest`, `WebSocket`, `sendBeacon`). Les seules URL sont celles de l'hébergement du plugin lui-même.
@@ -10,8 +10,8 @@ https://smeeters.github.io/sansfamille/manifest.json
 Penpot → Plugins → Installer depuis une URL.
 
 ## Fichiers à publier (racine du dépôt)
-`manifest.json`, `plugin-v8.js`, `ui-v8.html`, `ui-v8.css`, `ui-v8.js`, dossier `fonts/`.
-Pour forcer Penpot à recharger : renommer en `-v9` (manifest, plugin, ui), désinstaller puis réinstaller. Ne jamais changer `"version"` du manifest (format du manifest, valeur 1).
+`manifest.json`, `plugin-v9.js`, `ui-v9.html`, `ui-v9.css`, `ui-v9.js`, `icon.png`, dossier `fonts/`.
+Pour forcer Penpot à recharger : renommer en `-v10` (manifest, plugin, ui), désinstaller puis réinstaller. Ne jamais changer `"version"` du manifest (format du manifest, valeur 1).
 
 ## Fonctions
 1. **Lister** les racines orphelines (page ou sélection), groupées par nom, avec la **source probable** : correspondance exacte chemin + nom, sinon candidats approchés (similarité de nom, comparaison du nombre de nœuds, niveau de confiance). Variantes : choix par signature, sinon les plus proches avec leurs écarts.

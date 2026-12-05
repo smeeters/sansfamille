@@ -1,8 +1,9 @@
 {
-  "name": "Reconnecter composant orphelin",
+  "name": "Maman c'est toi ?",
   "description": "Reconnecte les composants orphelins à leur bibliothèque en préservant les contenus modifiés (texte, icône, couleurs, tokens), avec aperçu avant / après, rapport et lot annulable. Aucune donnée n'est envoyée à l'extérieur.",
-  "code": "https://smeeters.github.io/sansfamille/plugin-v8.js",
+  "code": "https://smeeters.github.io/sansfamille/plugin-v9.js",
   "version": 1,
+  "icon": "https://smeeters.github.io/sansfamille/icon.png",
   "permissions": [
     "content:read",
     "content:write",
