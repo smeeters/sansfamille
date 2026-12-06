@@ -36,6 +36,14 @@ https://smeeters.github.io/sansfamille/manifest.json
 
 Tout se passe dans le fichier. Le plugin n'envoie rien à l'extérieur.
 
+## Publication (GitHub Pages)
+
+Le plugin compilé se trouve dans le dossier **`docs/`**, pas à la racine du dépôt : `manifest.json`, `plugin.js`, `index.html`, `icon.png`, `assets/` et `fonts/` sont tous dans `docs/`.
+
+1. Déposer le **contenu du dossier `docs/`** dans le dossier `docs/` du dépôt (garder `.nojekyll` dedans).
+2. GitHub → Settings → Pages → Branch **`main`**, dossier **`/docs`**.
+3. L'adresse d'installation reste `https://smeeters.github.io/sansfamille/manifest.json` : Pages sert `docs/` comme racine du site.
+
 ## Développement
 
 ```
