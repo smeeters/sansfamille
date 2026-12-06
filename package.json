@@ -1,0 +1,18 @@
+{
+  "name": "orphan-rescue",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Penpot plugin that reconnects orphaned component instances to their library component while keeping their customized content.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build && vite build --config vite.plugin.config.js",
+    "test": "npm run build && node --test test/*.test.js",
+    "preview": "vite preview --outDir docs"
+  },
+  "devDependencies": {
+    "@penpot/plugin-types": "^1.7.0",
+    "vite": "^8.4.1"
+  },
+  "license": "UNLICENSED"
+}

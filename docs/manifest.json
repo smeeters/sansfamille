@@ -1,0 +1,14 @@
+{
+  "name": "Orphan Rescue",
+  "description": "Reconnects orphaned component instances to the right library component while keeping your customized text, swapped icons, colors, tokens and variants. Before/after preview, downloadable report, cancellable batch. Nothing leaves your file.",
+  "code": "plugin.js",
+  "icon": "icon.png",
+  "version": 2,
+  "permissions": [
+    "content:read",
+    "content:write",
+    "library:read",
+    "allow:downloads",
+    "allow:localstorage"
+  ]
+}
