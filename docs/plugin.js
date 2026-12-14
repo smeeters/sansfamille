@@ -136,7 +136,9 @@
 		}));
 		return out;
 	}
+	var picked = /* @__PURE__ */ new Map();
 	function resolveComponent(id) {
+		if (picked.has(id)) return picked.get(id);
 		for (const lib of libs()) {
 			let c = lib.components.find((x) => x.id === id);
 			if (c) return c;
@@ -288,10 +290,19 @@
 	}
 	function probableSources(orphan, max = 3) {
 		const oN = countNodes(orphan);
-		return libIndex().map((e) => ({
+		const scored = libIndex().map((e) => ({
 			e,
 			score: scoreName(orphan.name, e)
-		})).filter((x) => x.score >= MIN_SCORE).sort((a, b) => b.score - a.score).slice(0, max).map(({ e, score }) => {
+		})).filter((x) => x.score >= MIN_SCORE).sort((a, b) => b.score - a.score);
+		const perLib = /* @__PURE__ */ new Map(), kept = [];
+		for (const x of scored) {
+			const n = perLib.get(x.e.lib.id) ?? 0;
+			if (n < max) {
+				perLib.set(x.e.lib.id, n + 1);
+				kept.push(x);
+			}
+		}
+		return kept.slice(0, max * 3).map(({ e, score }) => {
 			let nodes = null;
 			try {
 				nodes = countNodes(e.comp.mainInstance());
@@ -333,6 +344,27 @@
 		return {
 			...classifyRow(o, c, true),
 			library: lib?.name ?? null
+		};
+	}
+	/** Source choisie à la main : le composant (ou une instance / copie de ce composant) sélectionné dans Penpot. */
+	function rematchFromSelection(id) {
+		const o = byId(id);
+		if (!o) return fail("orphan_not_found");
+		const sel = (penpot.selection ?? [])[0];
+		if (!sel) return fail("no_selection");
+		if (sel.id === id) return fail("selection_is_orphan");
+		let comp = null;
+		try {
+			comp = sel.component?.() ?? null;
+		} catch (e) {}
+		if (!comp) return fail("selection_not_component");
+		picked.set(comp.id, comp);
+		const lib = libs().find((l) => (l.components ?? []).some((x) => x.id === comp.id));
+		return {
+			...classifyRow(o, comp, true),
+			library: lib?.name ?? null,
+			picked: true,
+			componentName: (comp.path ? comp.path + " / " : "") + comp.name
 		};
 	}
 	function scan(scope) {
@@ -411,7 +443,11 @@
 				orphanNodes: rootsAll + nestedAll,
 				inScope: rows.length,
 				ready: rows.filter((r) => r.componentId).length,
-				probable: rows.filter((r) => r.status === "SOURCE_PROBABLE").length
+				probable: rows.filter((r) => r.status === "SOURCE_PROBABLE").length,
+				libraries: (penpot.library.connected ?? []).map((l) => ({
+					name: l.name,
+					components: (l.components ?? []).length
+				}))
 			},
 			rows
 		};
@@ -1318,6 +1354,12 @@
 					send("rematch", {
 						id: msg.id,
 						...rematch(msg.id, msg.compId)
+					});
+					break;
+				case "rematchSel":
+					send("rematchSel", {
+						id: msg.id,
+						...rematchFromSelection(msg.id)
 					});
 					break;
 				case "undoBegin":

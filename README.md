@@ -15,6 +15,7 @@ https://smeeters.github.io/sansfamille/manifest.json
 ## Fonctions
 
 - Liste les racines orphelines de la page ou de la sélection, groupées par nom, avec leur source.
+- Si rien n'est trouvé, **sélectionnez le bon composant dans Penpot** puis cliquez « Utiliser le composant sélectionné ».
 - Cherche la **source probable** si le nom ne correspond pas exactement (score de nom, nombre de nœuds, niveau de confiance).
 - **Aperçu avant / après** en PNG et liste en langage clair du contenu conservé.
 - Reconnexion **par lot** (page, sélection, composant), interruptible, avec annulation groupée.
@@ -54,4 +55,4 @@ npm test         # build + tests
 
 Structure : `src/plugin.js` (sandbox, compilé en IIFE), `src/main.js` + `index.html` (interface), `src/i18n.js`, `public/` (manifest, icône, polices).
 
-Version 1.0.0
+Version 1.0.2

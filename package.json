@@ -1,6 +1,6 @@
 {
   "name": "orphan-rescue",
-  "version": "1.0.0",
+  "version": "1.0.2",
   "private": true,
   "type": "module",
   "description": "Penpot plugin that reconnects orphaned component instances to their library component while keeping their customized content.",

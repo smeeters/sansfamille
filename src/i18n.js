@@ -37,6 +37,7 @@ const en = {
   'details': 'Details',
 
   'sum.line': 'Page {page} · scope: {scope}',
+  'sum.libs': 'Libraries read: {list}', 'sum.libs.none': 'No connected library found.',
   'sum.roots': '{from} → {to} roots',
   'stat.instances': 'instances', 'stat.roots': 'orphan roots', 'stat.nodes': 'orphan nodes',
   'stat.ready': 'ready ({detail})',
@@ -89,6 +90,11 @@ const en = {
   'problem.icon_ambiguous': 'icon / sub-instance “{name}”: ambiguous source',
   'problem.icon_not_found': 'icon / sub-instance “{name}”: source not found',
 
+  'pick.btn': 'Use the selected component',
+  'pick.hint': 'In Penpot, select the right component (or a copy of it), then click.',
+  'err.no_selection': 'Nothing is selected in Penpot. Select the component first.',
+  'err.selection_is_orphan': 'The selection is the orphan itself. Select the source component.',
+  'err.selection_not_component': 'The selection is not a component or a component copy.',
   'err.shape_not_found': 'Element not found.',
   'err.orphan_not_found': 'Orphan not found.',
   'err.component_not_found': 'Component not found.',
@@ -178,6 +184,7 @@ const fr = {
   'details': 'Détails',
 
   'sum.line': 'Page {page} · périmètre : {scope}',
+  'sum.libs': 'Librairies lues : {list}', 'sum.libs.none': 'Aucune librairie connectée trouvée.',
   'sum.roots': '{from} → {to} racines',
   'stat.instances': 'instances', 'stat.roots': 'racines orphelines', 'stat.nodes': 'nœuds orphelins',
   'stat.ready': 'prêtes ({detail})',
@@ -230,6 +237,11 @@ const fr = {
   'problem.icon_ambiguous': 'icône / sous-instance « {name} » : source ambiguë',
   'problem.icon_not_found': 'icône / sous-instance « {name} » : source introuvable',
 
+  'pick.btn': 'Utiliser le composant sélectionné',
+  'pick.hint': 'Dans Penpot, sélectionnez le bon composant (ou une copie), puis cliquez.',
+  'err.no_selection': "Rien n'est sélectionné dans Penpot. Sélectionnez d'abord le composant.",
+  'err.selection_is_orphan': "La sélection est l'orphelin lui-même. Sélectionnez le composant source.",
+  'err.selection_not_component': "La sélection n'est pas un composant ni une copie de composant.",
   'err.shape_not_found': 'Élément introuvable.',
   'err.orphan_not_found': 'Orphelin introuvable.',
   'err.component_not_found': 'Composant introuvable.',

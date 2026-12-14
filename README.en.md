@@ -15,6 +15,7 @@ https://smeeters.github.io/sansfamille/manifest.json
 ## What it does
 
 - Lists orphan roots on the page or in the selection, grouped by name, with their source.
+- If nothing is found, **select the right component in Penpot** and click “Use the selected component”.
 - Finds the **probable source** when the name does not match exactly (name score, node count, confidence level).
 - **Before / after PNG preview** and a plain-language list of the content that will be preserved.
 - **Batch** reconnection (page, selection, one component), interruptible, with grouped cancel.
@@ -54,4 +55,4 @@ npm test         # build + tests
 
 Structure: `src/plugin.js` (sandbox, built as IIFE), `src/main.js` + `index.html` (interface), `src/i18n.js`, `public/` (manifest, icon, fonts).
 
-Version 1.0.0
+Version 1.0.2
