@@ -133,7 +133,6 @@ function render() {
   const scopeTxt = t(s.scope === 'selection' ? 'scope.selection.full' : 'scope.page.full');
   const detail = [t('stat.targeted', { n: s.inScope })].concat(s.probable ? [t('stat.toConfirm', { n: s.probable })] : []).join(', ');
   sum.innerHTML = `<div class="sm">${h('sum.line', { page: { html: '<b>' + esc(s.page) + '</b>' }, scope: scopeTxt })}${delta}</div>
-    <div class="sm">${esc(libsLine(s))}</div>
     <div class="stats">
       <div class="stat"><b>${I.num(s.instances)}</b><span>${esc(t('stat.instances'))}</span></div>
       <div class="stat"><b>${I.num(s.orphanRoots)}</b><span>${esc(t('stat.roots'))}</span></div>
@@ -160,10 +159,6 @@ function render() {
   renderReport();
 }
 
-function libsLine(s) {
-  const L = s.libraries || [];
-  return L.length ? t('sum.libs', { list: L.map((l) => `${l.name} (${I.num(l.components)})`).join(', ') }) : t('sum.libs.none');
-}
 const diffText = (x) => (x.field === 'structure'
   ? t('diff.structure', { path: x.path || '/' })
   : t('diff.value', { path: x.path || '/', field: x.field, orphan: x.orphan, variant: x.variant }));
@@ -189,7 +184,6 @@ function rowEl(r) {
   const can = !!r.componentId;
   d.innerHTML = `<div class="row"><span class="pill ${tagCls[r.status] || 'n'}">${esc(tagText(r.status))}</span>${r.library ? `<span class="sm">${esc(r.library)}</span>` : ''}</div>
     ${candHtml(r)}
-    ${can ? '' : `<div class="acts"><button class="btn ghost sm" data-pick>${esc(t('pick.btn'))}</button></div><div class="sm">${esc(t('pick.hint'))}</div>`}
     <div class="acts">
       <button class="btn ghost sm" data-a="preview" ${can ? '' : 'disabled'}>${esc(t('row.preview'))}</button>
       <button class="btn sm" data-a="build" ${can ? '' : 'disabled'}>${esc(t('row.reconnect'))}</button>
@@ -203,14 +197,6 @@ function rowEl(r) {
     <div class="msg" data-out hidden></div>`;
   d.querySelectorAll('[data-variant]').forEach((b) => b.onclick = () => {
     r.componentId = b.dataset.variant; r.status = 'CHOIX_MANUEL';
-    d.replaceWith(rowEl(r)); paintRow(r.id); renderBar(); renderReport();
-  });
-  d.querySelectorAll('[data-pick]').forEach((b) => b.onclick = async () => {
-    b.disabled = true;
-    const m = await ask('rematchSel', { id: r.id });
-    if (m.error) { b.disabled = false; return toast('⚠ ' + errText(m)); }
-    r.status = m.status; r.componentId = m.componentId; r.variantInfo = m.variantInfo; r.library = m.library || m.componentName;
-    if (m.componentId) r.candidates = [];
     d.replaceWith(rowEl(r)); paintRow(r.id); renderBar(); renderReport();
   });
   d.querySelectorAll('[data-source]').forEach((b) => b.onclick = async () => {

@@ -60,9 +60,7 @@ function findMatches(fullName) {
   return out;
 }
 
-const picked = new Map();   // composants choisis par sélection (hors librairies connectées, ou locaux)
 function resolveComponent(id) {
-  if (picked.has(id)) return picked.get(id);
   for (const lib of libs()) {
     let c = lib.components.find((x) => x.id === id);
     if (c) return c;
@@ -140,16 +138,9 @@ function libIndex() {
 function countNodes(s) { let n = 1; (s.children ?? []).forEach((c) => (n += countNodes(c))); return n; }
 function probableSources(orphan, max = 3) {
   const oN = countNodes(orphan);
-  const scored = libIndex()
+  return libIndex()
     .map((e) => ({ e, score: scoreName(orphan.name, e) }))
-    .filter((x) => x.score >= MIN_SCORE).sort((a, b) => b.score - a.score);
-  // les meilleures de chaque librairie (max par librairie), puis tri global : une librairie ne masque pas l'autre
-  const perLib = new Map(), kept = [];
-  for (const x of scored) {
-    const n = perLib.get(x.e.lib.id) ?? 0;
-    if (n < max) { perLib.set(x.e.lib.id, n + 1); kept.push(x); }
-  }
-  return kept.slice(0, max * 3)
+    .filter((x) => x.score >= MIN_SCORE).sort((a, b) => b.score - a.score).slice(0, max)
     .map(({ e, score }) => {
       let nodes = null; try { nodes = countNodes(e.comp.mainInstance()); } catch (er) {}
       return { compId: e.comp.id, library: e.lib.name, name: e.full, score: Math.round(score * 100), nodes, orphanNodes: oN,
@@ -170,21 +161,6 @@ function rematch(id, compId) {
   if (!o || !c) return fail('orphan_or_component_not_found');
   const lib = libs().find((l) => (l.components ?? []).some((x) => x.id === compId) ) ?? null;
   return { ...classifyRow(o, c, true), library: lib?.name ?? null };
-}
-
-/** Source choisie à la main : le composant (ou une instance / copie de ce composant) sélectionné dans Penpot. */
-function rematchFromSelection(id) {
-  const o = byId(id);
-  if (!o) return fail('orphan_not_found');
-  const sel = (penpot.selection ?? [])[0];
-  if (!sel) return fail('no_selection');
-  if (sel.id === id) return fail('selection_is_orphan');
-  let comp = null;
-  try { comp = sel.component?.() ?? null; } catch (e) {}
-  if (!comp) return fail('selection_not_component');
-  picked.set(comp.id, comp);
-  const lib = libs().find((l) => (l.components ?? []).some((x) => x.id === comp.id));
-  return { ...classifyRow(o, comp, true), library: lib?.name ?? null, picked: true, componentName: (comp.path ? comp.path + ' / ' : '') + comp.name };
 }
 
 // ───────────────────────── SCAN ─────────────────────────
@@ -229,7 +205,6 @@ function scan(scope) {
       instances, orphanRoots: rootsAll, orphanNodes: rootsAll + nestedAll,
       inScope: rows.length, ready: rows.filter((r) => r.componentId).length,
       probable: rows.filter((r) => r.status === 'SOURCE_PROBABLE').length,
-      libraries: (penpot.library.connected ?? []).map((l) => ({ name: l.name, components: (l.components ?? []).length })),
     },
     rows,
   };
@@ -734,7 +709,6 @@ penpot.ui.onMessage(async (msg) => {
       case 'cancelMany': send('cancelMany', { results: cancelMany(msg.ids ?? []) }); break;
       case 'swap': send('swap', { id: msg.id, ...(await swapInPlace(msg.id, msg.componentId)) }); break;
       case 'rematch': send('rematch', { id: msg.id, ...rematch(msg.id, msg.compId) }); break;
-      case 'rematchSel': send('rematchSel', { id: msg.id, ...rematchFromSelection(msg.id) }); break;
       case 'undoBegin': send('undoBegin', undoBegin()); break;
       case 'undoEnd': send('undoEnd', undoEnd()); break;
       case 'harvestAll': send('harvestAll', { data: harvests }); break;
